@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  leone-xv-bot:
+    build: .
+    container_name: leone-xv-bot
+    restart: unless-stopped
+    environment:
+      - BOT_TOKEN=${BOT_TOKEN}
+      - ADMIN_USER_ID=${ADMIN_USER_ID}
+      - MIN_INTERVAL_MINUTES=${MIN_INTERVAL_MINUTES:-30}
+      - MAX_INTERVAL_MINUTES=${MAX_INTERVAL_MINUTES:-180}
+    volumes:
+      - ./uploads:/usr/src/app/uploads
+      - ./data:/usr/src/app/data
+      - ./data.json:/usr/src/app/data.json
+    env_file:
+      - .env
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

@@ -1,0 +1,27 @@
+{
+  "name": "leone-xv-bot",
+  "version": "1.0.0",
+  "description": "A Telegram bot that sends random images uploaded by admin",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "bun run src/index.js",
+    "dev": "bun --watch src/index.js",
+    "get-user-id": "bun run scripts/get-user-id.js"
+  },
+  "keywords": [
+    "telegram",
+    "bot",
+    "grammy",
+    "bun"
+  ],
+  "author": "Anulo2SecondoAcc",
+  "license": "MIT",
+  "dependencies": {
+    "grammy": "^1.19.2",
+    "node-cron": "^3.0.3"
+  },
+  "engines": {
+    "bun": ">=1.0.0"
+  }
+}
